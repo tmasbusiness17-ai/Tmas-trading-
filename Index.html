@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TMAS Trading — Cross-Platform AI Forex Companion</title>
+<meta name="description" content="TMAS AI Trading Assistant (TMAS Forex Empire Hunters): Android app plus cross-platform Web Companion for iPhone, iPad, Mac, Windows &amp; Linux." />
+<meta name="theme-color" content="#0B0D12" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="TMAS Trading" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%230B0D12'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%23D4AF37' stroke-width='5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='54' fill='%23F3D37A'%3ETM%3C/text%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230B0D12'/%3E%3Crect x='8' y='8' width='164' height='164' rx='32' fill='none' stroke='%23D4AF37' stroke-width='7'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='76' fill='%23F3D37A'%3ETM%3C/text%3E%3C/svg%3E" />
+<style>
+:root{--bg:#0B0D12;--elev:#11151D;--card:#151A24;--hi:#1C2230;--line:#262E3F;--gold:#D4AF37;--gold2:#F3D37A;--gsoft:rgba(212,175,55,.14);--em:#2ECC71;--esoft:rgba(46,204,113,.14);--sap:#5DA9FF;--ssoft:rgba(93,169,255,.14);--amb:#F5B041;--asoft:rgba(245,176,65,.14);--txt:#F2F5FA;--mut:#9AA6BC;--ink:#0B0D12}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(800px 420px at 15% -10%,rgba(212,175,55,.14),transparent 60%),radial-gradient(700px 380px at 90% 0%,rgba(93,169,255,.12),transparent 55%),var(--bg);color:var(--txt);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--gold2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,13,18,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;padding:12px 18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--txt)}
+.mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:13px}
+.links{display:flex;gap:10px 14px;flex-wrap:wrap;font-size:13px}.links a{color:var(--mut);font-weight:500}.links a:hover{color:var(--gold2);text-decoration:none}
+.hero{padding:44px 0 28px;display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--gsoft);color:var(--gold2);border:1px solid rgba(212,175,55,.4)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--em)}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:14px 0 12px;letter-spacing:-.02em}
+.gt{color:var(--gold2)}.lead{font-size:16px;color:var(--mut);max-width:60ch;margin-bottom:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;font-size:14px;font-weight:700;border:1px solid transparent;cursor:pointer}
+.btn:hover{text-decoration:none;opacity:.93}
+.bgold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--ink)}
+.bem{background:var(--em);color:var(--ink)}
+.bout{background:transparent;color:var(--txt);border-color:var(--line)}.bout:hover{border-color:var(--gold);color:var(--gold2)}
+.hcard,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.hcard,.feat{border-color:rgba(212,175,55,.5);background:linear-gradient(180deg,rgba(212,175,55,.07),var(--card))}
+.stat,.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;background:var(--elev);border:1px solid var(--line);font-size:13.5px}
+.srow.open{border-color:rgba(46,204,113,.55);background:rgba(46,204,113,.06)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700}
+section{padding:30px 0}
+.head{margin-bottom:16px}.head h2{font-size:clamp(22px,3vw,30px);margin-bottom:4px}.head p{color:var(--mut);font-size:14.5px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card h3{font-size:17px}.card p{font-size:13.5px;color:var(--mut)}
+.bdg{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;width:fit-content}
+.be{background:var(--esoft);color:var(--em)}.bg{background:var(--gsoft);color:var(--gold2)}.bs{background:var(--ssoft);color:var(--sap)}.ba{background:var(--asoft);color:var(--amb)}
+.price{font-size:30px;font-weight:800;color:var(--gold2);line-height:1.1}.pfree{color:var(--em)}.sub{font-size:12.5px;color:var(--mut)}
+.flist{list-style:none;display:grid;gap:7px;font-size:13px;color:#D2DAE8;margin:4px 0 10px;flex:1}.flist li::before{content:"• ";color:var(--gold2);font-weight:700}
+.note{padding:12px 14px;border-radius:12px;font-size:13px;border:1px solid rgba(46,204,113,.45);background:var(--esoft);margin-bottom:14px}
+.notea{border-color:rgba(245,176,65,.45);background:var(--asoft);color:#FDE7B6}
+.ubox{padding:10px 12px;border-radius:10px;background:var(--elev);border:1px solid var(--line);font-size:12.5px;color:var(--gold2);word-break:break-all}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.fld{display:flex;flex-direction:column;gap:4px}.fld label{font-size:11.5px;font-weight:600;color:var(--mut)}
+.fld input,.fld select{min-height:46px;width:100%;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:var(--elev);color:var(--txt);font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;outline:none}
+.fld input:focus,.fld select:focus{border-color:var(--gold)}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:4px}
+.mbox{background:var(--elev);border:1px solid var(--line);border-radius:11px;padding:11px}
+.mbox .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mbox .v{font-size:19px;font-weight:800;color:var(--gold2);margin-top:2px}
+.terms{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+.terms h3{font-size:14.5px;color:var(--gold2);margin-bottom:3px}.terms p{font-size:13.5px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;margin-top:18px;color:var(--mut);font-size:12.5px}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--hi);color:var(--txt);border:1px solid var(--gold);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}.toast.show{opacity:1}
+@media(max-width:920px){.hero{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}}
+@media(max-width:600px){.g4,.g2,.fgrid,.res{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><div class="mark">TM</div><span>TMAS Trading</span></div>
+    <nav class="links" aria-label="Main">
+      <a href="#tools">Tools</a><a href="#platforms">Platforms</a><a href="#plans">Plans</a><a href="#billing">Payments</a><a href="#terms">Terms</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="pill"><span class="dot"></span> TMAS Forex Empire Hunters</span>
+      <h1>Analyse Markets. <span class="gt">Control Risk.</span> Trade with Discipline.</h1>
+      <p class="lead">Cross-platform trading decision-support suite — native <strong>Android app</strong> plus this installable <strong>Web Companion for iPhone, iPad, Mac, Windows &amp; Linux</strong>. Operated by <strong>Okware Thomas Emmanuel</strong>.</p>
+      <div class="row">
+        <a class="btn bgold" href="#tools">Use Risk Calculator</a>
+        <a class="btn bem" href="https://store.pesapal.com/tmasfxdempirehunters" target="_blank" rel="noopener noreferrer">Subscribe via Pesapal</a>
+        <a class="btn bout" href="#platforms">Apple &amp; PC Setup</a>
+      </div>
+    </div>
+    <aside class="hcard">
+      <span class="bdg bs">Account Owner Control</span>
+      <div class="stat"><span>Deposits / Withdrawals</span><span class="mono" style="color:var(--em)">DISABLED</span></div>
+      <div class="stat"><span>Recommended Free Trial</span><span class="mono" style="color:var(--gold2)">3 DAYS</span></div>
+      <div class="stat"><span>Broker Mode</span><span class="mono" style="color:var(--sap)">PRACTICE ONLY</span></div>
+      <div class="stat"><span>NO TRADE Discipline</span><span class="mono" style="color:var(--em)">ENFORCED</span></div>
+    </aside>
+  </section>
+
+  <section id="tools">
+    <div class="head"><h2>Cross-Platform Trading Tools</h2><p>Works instantly on iPhone, iPad, Mac, Windows, Linux &amp; Android.</p></div>
+    <div class="g2">
+      <article class="card feat">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3>Risk &amp; Position-Size Calculator</h3><span class="bdg bg" id="c-bdg">Ready</span></div>
+        <p>Check lot size, stop distance, and R:R before entering any trade.</p>
+        <div class="fgrid">
+          <div class="fld"><label for="c-pair">Pair / Metal</label><select id="c-pair"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option><option>USD/CAD</option><option>USD/CHF</option><option>NZD/USD</option><option>XAU/USD</option></select></div>
+          <div class="fld"><label for="c-dir">Direction</label><select id="c-dir"><option>BUY</option><option>SELL</option></select></div>
+          <div class="fld"><label for="c-bal">Capital (USD)</label><input id="c-bal" type="number" step="any" min="1" value="200" inputmode="decimal" /></div>
+          <div class="fld"><label for="c-rsk">Risk (%)</label><input id="c-rsk" type="number" step="0.1" min="0.1" max="100" value="1.0" inputmode="decimal" /></div>
+          <div class="fld"><label for="c-ent">Entry Price</label><input id="c-ent" type="number" step="any" value="1.08500" inputmode="decimal" /></div>
+          <div class="fld"><label for="c-sl">Stop-Loss</label><input id="c-sl" type="number" step="any" value="1.08300" inputmode="decimal" /></div>
+          <div class="fld" style="grid-column:1/-1"><label for="c-tp">Take-Profit</label><input id="c-tp" type="number" step="any" value="1.08900" inputmode="decimal" /></div>
+        </div>
+        <div class="res" aria-live="polite">
+          <div class="mbox"><div class="k">Recommended Lots</div><div class="v mono" id="r-lots">0.01</div></div>
+          <div class="mbox"><div class="k">Risk Amount</div><div class="v mono" id="r-risk">$2.00</div></div>
+          <div class="mbox"><div class="k">SL Distance</div><div class="v mono" id="r-pips">20.0 pips</div></div>
+          <div class="mbox"><div class="k">Risk : Reward</div><div class="v mono" id="r-rr">1 : 2.00</div></div>
+        </div>
+        <p id="c-note" style="font-size:12px">Estimates use standard 100k FX / 100oz Gold math and exclude broker spread, swap, and slippage.</p>
+      </article>
+
+      <article class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3>Live FX Session Clock</h3><span class="bdg bs" id="clk-ov">Checking…</span></div>
+        <p>Track active global Forex sessions live from any device.</p>
+        <div class="stat"><span>East Africa Time (EAT)</span><span class="mono" style="color:var(--gold2)" id="clk-eat">--:--</span></div>
+        <div class="stat"><span>UTC Time</span><span class="mono" style="color:var(--sap)" id="clk-utc">--:--</span></div>
+        <div style="display:grid;gap:8px;margin-top:4px">
+          <div class="srow" id="s-tokyo"><div><strong>Tokyo (Asia)</strong><br><small style="color:var(--mut)">00:00–09:00 UTC • 03:00–12:00 EAT</small></div><span class="bdg ba" id="b-tokyo">—</span></div>
+          <div class="srow" id="s-london"><div><strong>London (Europe)</strong><br><small style="color:var(--mut)">08:00–17:00 UTC • 11:00–20:00 EAT</small></div><span class="bdg ba" id="b-london">—</span></div>
+          <div class="srow" id="s-ny"><div><strong>New York (US)</strong><br><small style="color:var(--mut)">13:00–22:00 UTC • 16:00–01:00 EAT</small></div><span class="bdg ba" id="b-ny">—</span></div>
+          <div class="srow" id="s-sydney"><div><strong>Sydney (Pacific)</strong><br><small style="color:var(--mut)">22:00–07:00 UTC • 01:00–10:00 EAT</small></div><span class="bdg ba" id="b-sydney">—</span></div>
+        </div>
+        <p style="font-size:12px">Standard UTC windows shown; DST shifts local hours by 1 hr. Markets close Fri 22:00–Sun 22:00 UTC.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="platforms">
+    <div class="head"><h2>Works Across Android, Apple &amp; Desktop</h2><p>Native app on Android; installable Web Companion on every other modern device.</p></div>
+    <div class="g3">
+      <article class="card feat"><span class="bdg be">Native App</span><h3>Android Phones &amp; Tablets</h3><p>Full TMAS app with Google Sign-In, chart &amp; video AI scans, push alerts, immutable journal, and CSV export.</p><a class="btn bout" href="https://ais-pre-ugibkgwvejl2cfa5w5urhf-394357062127.europe-west3.run.app" target="_blank" rel="noopener noreferrer">Open Android Preview</a></article>
+      <article class="card"><span class="bdg bs">Web App / PWA</span><h3>iPhone &amp; iPad (Apple iOS)</h3><p>Open in <strong>Safari</strong>, tap <strong>Share → Add to Home Screen</strong> for an app-like experience. A native App Store build is planned separately.</p><button class="btn bout" type="button" data-copy="https://tmasbusiness17-ai.github.io/Tmas-trading-/">Copy iPhone/iPad Link</button></article>
+      <article class="card"><span class="bdg bg">Web App / PWA</span><h3>Mac, Windows &amp; Linux</h3><p>Open in <strong>Chrome, Edge, or Safari</strong> and click <strong>Install</strong> (or File → Add to Dock on Mac) to pin beside your charts.</p><button class="btn bout" type="button" data-copy="https://tmasbusiness17-ai.github.io/Tmas-trading-/">Copy Desktop Link</button></article>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="head"><h2>Plans &amp; 3-Day Free Trial</h2><p>3 full days lets new traders test across active Forex sessions instead of only weekends.</p></div>
+    <div class="g4">
+      <article class="card"><span class="bdg be">Recommended Trial</span><h3>Free Trial</h3><div class="price pfree">$0</div><div class="sub">3 days full access • No card</div><ul class="flist"><li>3 days across live FX sessions</li><li>Screenshot &amp; MTF AI scans</li><li>Risk Calculator &amp; quotes</li><li>Calendar &amp; AI Coach preview</li></ul><button class="btn bout" type="button" data-copy="TMAS Trading 3-Day Free Trial request — contact okema61938@gmail.com">Copy Trial Request</button></article>
+      <article class="card"><span class="bdg bs">Monthly</span><h3>Starter Trader</h3><div class="price">$19</div><div class="sub">per month • ~UGX 70,000</div><ul class="flist"><li>Unlimited screenshot &amp; MTF scans</li><li>Signals feed &amp; price alerts</li><li>Immutable Journal &amp; CSV export</li><li>Emergency Stop &amp; Strategies</li></ul><a class="btn bem" href="https://store.pesapal.com/tmasfxdempirehunters" target="_blank" rel="noopener noreferrer">Pay via Pesapal</a></article>
+      <article class="card feat"><span class="bdg bg">Most Popular</span><h3>Pro Empire Hunter</h3><div class="price">$49</div><div class="sub">per month • ~UGX 180,000</div><ul class="flist"><li>Everything in Starter</li><li>Video AI frame analysis</li><li>Strategy side-by-side comparison</li><li>Smart News AI &amp; OANDA Practice</li></ul><a class="btn bgold" href="https://store.pesapal.com/tmasfxdempirehunters" target="_blank" rel="noopener noreferrer">Pay via Pesapal</a></article>
+      <article class="card"><span class="bdg ba">Best Value</span><h3>Annual Empire Pass</h3><div class="price">$399</div><div class="sub">per year • ~UGX 1,470,000 (save 32%)</div><ul class="flist"><li>Full Pro access for 12 months</li><li>Save ~$189/yr vs monthly Pro</li><li>Priority setup onboarding</li><li>Direct email support</li></ul><a class="btn bem" href="https://store.pesapal.com/tmasfxdempirehunters" target="_blank" rel="noopener noreferrer">Pay via Pesapal</a></article>
+    </div>
+  </section>
+
+  <section id="billing">
+    <div class="head"><h2>Accepted Payment Methods</h2><p>All payments are arranged directly with <strong>Okware Thomas Emmanuel</strong>.</p></div>
+    <div class="note"><strong>Pesapal active:</strong> Automatic webhook unlocking isn’t connected yet — keep your receipt and confirm via <strong>okema61938@gmail.com</strong> before expecting plan activation.</div>
+    <div class="g2">
+      <article class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Binance Pay</h3><span class="bdg be">Active</span></div><p>Send USDT (or agreed currency) to Pay ID:</p><div class="ubox mono">1304608493</div><button class="btn bout" type="button" data-copy="1304608493">Copy Pay ID</button></article>
+      <article class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Binance / Bank Transfer</h3><span class="bdg ba">Pending</span></div><p>Direct bank transfer and Binance bank transfer settlement are pending verification. Please do not send bank transfers yet — use Binance Pay, Mobile Money, or Pesapal.</p><button class="btn bout" type="button" data-copy="okema61938@gmail.com">Copy Email for Updates</button></article>
+      <article class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Mobile Money (MTN / Airtel)</h3><span class="bdg be">Active</span></div><p>Local UGX arranged via <strong>okema61938@gmail.com</strong>. International cards can also use Sendwave, WorldRemit, Remitly, TapTap Send, or Wise.</p><button class="btn bout" type="button" data-copy="okema61938@gmail.com">Copy Email</button></article>
+      <article class="card feat"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Visa / Mastercard (Pesapal)</h3><span class="bdg be">Active</span></div><p>Pay online with Visa, Mastercard, or Mobile Money:</p><div class="ubox mono">https://store.pesapal.com/tmasfxdempirehunters</div><div class="row"><a class="btn bem" href="https://store.pesapal.com/tmasfxdempirehunters" target="_blank" rel="noopener noreferrer">Open Pesapal</a><button class="btn bout" type="button" data-copy="https://store.pesapal.com/tmasfxdempirehunters">Copy Link</button></div></article>
+    </div>
+  </section>
+
+  <section id="terms">
+    <div class="head"><h2>Terms, Refund Policy &amp; Privacy</h2></div>
+    <div class="note notea"><strong>High-Risk Warning:</strong> Trading leveraged Forex, Gold (XAU/USD), and CFDs carries a high risk of loss. TMAS is an educational and decision-support platform — not licensed financial advice — and never promises profits.</div>
+    <div class="terms">
+      <div><h3>1. Decision-Support Tool Only</h3><p>Nothing inside TMAS Trading or this website constitutes licensed financial, investment, tax, or legal advice.</p></div>
+      <div><h3>2. Visual Estimates &amp; Demo Separation</h3><p>Screenshot/video AI outputs are visual estimates, not live broker order books. TMAS never holds, deposits, withdraws, or transfers trading capital; the built-in OANDA adapter is practice-only.</p></div>
+      <div><h3>3. Trial, Manual Verification &amp; Refunds</h3><p>New accounts receive a 3-day free trial with no automatic charge. Paid plans via Pesapal, Binance Pay, or Mobile Money are verified manually via <strong>okema61938@gmail.com</strong>. Binance / direct bank transfers are currently pending and not active. Refund disputes are handled directly via email within 7 days if access was not activated as agreed.</p></div>
+      <div><h3>4. Security &amp; Privacy</h3><p>Never share broker passwords in chat. Trade journal and audit logs are append-only. We use Google Sign-In, Firebase, and external payment links (whose own privacy policies apply) and never sell personal data.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="card feat">
+      <h2>Contact &amp; Payment Verification</h2>
+      <p>Operated by <strong>Okware Thomas Emmanuel</strong> — TMAS Forex Empire Hunters.</p>
+      <div class="row">
+        <a class="btn bgold" href="mailto:okema61938@gmail.com?subject=TMAS%20Trading%20Support">Email okema61938@gmail.com</a>
+        <button class="btn bout" type="button" data-copy="okema61938@gmail.com">Copy Email</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap frow"><span>© 2026 TMAS Trading • Operated by Okware Thomas Emmanuel</span><span><a href="mailto:okema61938@gmail.com">okema61938@gmail.com</a></span></div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+<script>
+(function(){
+  const t=document.getElementById("toast");let tm;
+  function show(m){t.textContent=m;t.classList.add("show");clearTimeout(tm);tm=setTimeout(()=>t.classList.remove("show"),2000);}
+  document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
+    const v=b.getAttribute("data-copy")||"";
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(()=>show("Copied")).catch(()=>show("Copy: "+v));}
+    else{show("Copy: "+v);}
+  }));
+  const defs={"EUR/USD":{e:"1.08500",s:"1.08300",p:"1.08900",pip:0.0001,d:5},"GBP/USD":{e:"1.26800",s:"1.26550",p:"1.27300",pip:0.0001,d:5},"USD/JPY":{e:"154.500",s:"154.200",p:"155.100",pip:0.01,d:3},"AUD/USD":{e:"0.65400",s:"0.65200",p:"0.65800",pip:0.0001,d:5},"USD/CAD":{e:"1.39200",s:"1.39000",p:"1.39600",pip:0.0001,d:5},"USD/CHF":{e:"0.88400",s:"0.88200",p:"0.88800",pip:0.0001,d:5},"NZD/USD":{e:"0.59200",s:"0.59000",p:"0.59600",pip:0.0001,d:5},"XAU/USD":{e:"2650.00",s:"2645.00",p:"2660.00",pip:0.10,d:2}};
+  const $=id=>document.getElementById(id);
+  function bdg(el,txt,cls){el.textContent=txt;el.className="bdg "+cls;}
+  function calc(){
+    const pair=$("c-pair").value,c=defs[pair],dir=$("c-dir").value;
+    const bal=parseFloat($("c-bal").value),rsk=parseFloat($("c-rsk").value),ent=parseFloat($("c-ent").value),sl=parseFloat($("c-sl").value),tp=parseFloat($("c-tp").value);
+    if(!isFinite(bal)||bal<=0||!isFinite(rsk)||rsk<=0||!isFinite(ent)||ent<=0||!isFinite(sl)||!isFinite(tp)){
+      $("r-lots").textContent="—";$("r-risk").textContent="—";$("r-pips").textContent="—";$("r-rr").textContent="—";bdg($("c-bdg"),"Check Inputs","ba");$("c-note").textContent="Enter valid positive numbers.";return;
+    }
+    const slOk=dir==="BUY"?sl<ent:sl>ent,tpOk=dir==="BUY"?tp>ent:tp<ent,rusd=bal*rsk/100;
+    if(!slOk){$("r-lots").textContent="—";$("r-risk").textContent="$"+rusd.toFixed(2);$("r-pips").textContent="Invalid SL";$("r-rr").textContent="—";bdg($("c-bdg"),"SL Wrong Side","ba");$("c-note").textContent=dir==="BUY"?"BUY stop-loss must be below entry.":"SELL stop-loss must be above entry.";return;}
+    const sp=Math.abs(ent-sl)/c.pip,tpips=Math.abs(tp-ent)/c.pip;
+    let pv=10;if(pair==="USD/JPY")pv=1000/ent;else if(pair==="USD/CAD"||pair==="USD/CHF")pv=10/ent;
+    const lots=rusd/(sp*pv),rr=tpOk&&sp>0?tpips/sp:0;
+    $("r-risk").textContent="$"+rusd.toFixed(2);$("r-pips").textContent=sp.toFixed(1)+" pips";$("r-lots").textContent=lots<0.01?"< 0.01":lots.toFixed(2);$("r-rr").textContent=tpOk?"1 : "+rr.toFixed(2):"Check TP";
+    if(!tpOk){bdg($("c-bdg"),"TP Wrong Side","ba");$("c-note").textContent=dir==="BUY"?"BUY take-profit must be above entry.":"SELL take-profit must be below entry.";}
+    else if(rsk>2){bdg($("c-bdg"),"High Risk >2%","ba");$("c-note").textContent="Risk exceeds 2%. TMAS recommends ≤ 1% of allocated capital.";}
+    else if(lots<0.01){bdg($("c-bdg"),"Below 0.01","ba");$("c-note").textContent="Lot is below 0.01 micro lot.";}
+    else if(rr<1.5){bdg($("c-bdg"),"Low R:R","ba");$("c-note").textContent="R:R is under 1.5:1 — consider NO TRADE.";}
+    else{bdg($("c-bdg"),"Risk Checked","be");$("c-note").textContent="Standard 100k FX / 100oz Gold estimate (excludes spread, swap & slippage).";}
+  }
+  $("c-pair").addEventListener("change",()=>{
+    const c=defs[$("c-pair").value],d=$("c-dir").value,e=parseFloat(c.e),ds=Math.abs(e-parseFloat(c.s)),dt=Math.abs(parseFloat(c.p)-e);
+    $("c-ent").value=e.toFixed(c.d);$("c-sl").value=(d==="BUY"?e-ds:e+ds).toFixed(c.d);$("c-tp").value=(d==="BUY"?e+dt:e-dt).toFixed(c.d);calc();
+  });
+  $("c-dir").addEventListener("change",()=>{
+    const c=defs[$("c-pair").value],e=parseFloat($("c-ent").value),ds=Math.abs(e-parseFloat($("c-sl").value)),dt=Math.abs(parseFloat($("c-tp").value)-e);
+    if(isFinite(e)&&isFinite(ds)&&isFinite(dt)){$("c-sl").value=($("c-dir").value==="BUY"?e-ds:e+ds).toFixed(c.d);$("c-tp").value=($("c-dir").value==="BUY"?e+dt:e-dt).toFixed(c.d);}calc();
+  });
+  ["c-bal","c-rsk","c-ent","c-sl","c-tp"].forEach(id=>$(id).addEventListener("input",calc));
+  function clocks(){
+    const now=new Date(),uf=new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",hour:"2-digit",minute:"2-digit",weekday:"short"}),ef=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Nairobi",hour:"2-digit",minute:"2-digit",weekday:"short"});
+    $("clk-utc").textContent=uf.format(now);$("clk-eat").textContent=ef.format(now);
+    const day=now.getUTCDay(),hr=now.getUTCHours(),wk=day===6||(day===5&&hr>=22)||(day===0&&hr<22);
+    [["tokyo",!wk&&hr>=0&&hr<9],["london",!wk&&hr>=8&&hr<17],["ny",!wk&&hr>=13&&hr<22],["sydney",!wk&&(hr>=22||hr<7)]].forEach(([id,ok])=>{
+      $("s-"+id).classList.toggle("open",ok);bdg($("b-"+id),ok?"OPEN":(wk?"WEEKEND":"CLOSED"),ok?"be":"ba");
+    });
+    const ov=$("clk-ov");
+    if(wk)bdg(ov,"Weekend Close","ba");else if(hr>=13&&hr<17)bdg(ov,"London/NY Overlap","be");else if(hr>=8&&hr<9)bdg(ov,"Asia/London Overlap","bs");else bdg(ov,"Market Open","bs");
+  }
+  calc();clocks();setInterval(clocks,30000);
+})();
+</script>
+</body>
+</html>
